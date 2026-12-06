@@ -16,6 +16,16 @@ const translations = {
       plans: "Plans",
       contact: "Contact",
     },
+    theme: {
+      toDark: "Switch to dark theme",
+      toLight: "Switch to light theme",
+    },
+    filters: {
+      label: "Filter projects",
+      all: "All",
+      devops: "DevOps & Infra",
+      backend: "Backend & Systems",
+    },
     header: {
       name: "Yernat Zhaxelekov",
       tagline: "Software Engineering · DevOps · Backend Systems",
@@ -97,6 +107,8 @@ const translations = {
       heading: "Get in Touch",
       blurb: "The easiest way to reach me is GitHub. You can also send a short message using the form below.",
       githubLabel: "My GitHub",
+      copyHandle: "Copy GitHub handle",
+      copied: "Copied!",
       formTitle: "Send a message",
       fieldName: "Name",
       fieldEmail: "Email",
@@ -114,7 +126,7 @@ const translations = {
     privacy: {
       label: "Privacy",
       heading: "Privacy & Ethics Statement",
-      p1: "This website uses no personal trackers and no third-party cookies. The only thing stored in your browser is your chosen interface language, saved via localStorage so the site opens in it next time.",
+      p1: "This website uses no personal trackers and no third-party cookies. The only things stored in your browser are your chosen interface language and color theme, saved via localStorage so the site opens the way you left it.",
       p2: "All personal details on this site are intentionally curated for public safety: no phone numbers, no home addresses, and no private links or keys are published.",
     },
     footer: {
@@ -136,6 +148,16 @@ const translations = {
       projects: "Проекты",
       plans: "Планы",
       contact: "Контакты",
+    },
+    theme: {
+      toDark: "Переключить на тёмную тему",
+      toLight: "Переключить на светлую тему",
+    },
+    filters: {
+      label: "Фильтр проектов",
+      all: "Все",
+      devops: "DevOps и инфраструктура",
+      backend: "Бэкенд и системы",
     },
     header: {
       name: "Ернат Жахселиков",
@@ -218,6 +240,8 @@ const translations = {
       heading: "Связаться со мной",
       blurb: "Проще всего связаться со мной через GitHub. Также можно отправить короткое сообщение через форму ниже.",
       githubLabel: "Мой GitHub",
+      copyHandle: "Скопировать ник на GitHub",
+      copied: "Скопировано!",
       formTitle: "Отправить сообщение",
       fieldName: "Имя",
       fieldEmail: "Email",
@@ -235,7 +259,7 @@ const translations = {
     privacy: {
       label: "Приватность",
       heading: "Заявление о приватности и этике",
-      p1: "Этот сайт не использует персональные трекеры и сторонние cookie. Единственное, что хранится в вашем браузере — выбранный язык интерфейса, сохранённый через localStorage, чтобы в следующий раз сайт открылся на нём.",
+      p1: "Этот сайт не использует персональные трекеры и сторонние cookie. В вашем браузере хранятся только выбранный язык интерфейса и тема оформления — через localStorage, чтобы в следующий раз сайт открылся так, как вы его оставили.",
       p2: "Все личные данные на этом сайте намеренно ограничены в целях общественной безопасности: не публикуются телефоны, домашние адреса, приватные ссылки или ключи.",
     },
     footer: {
@@ -257,6 +281,16 @@ const translations = {
       projects: "Жобалар",
       plans: "Жоспарлар",
       contact: "Байланыс",
+    },
+    theme: {
+      toDark: "Қараңғы тақырыпқа ауысу",
+      toLight: "Ашық тақырыпқа ауысу",
+    },
+    filters: {
+      label: "Жобаларді сүзгілеу",
+      all: "Барлығы",
+      devops: "DevOps және инфрақұрылым",
+      backend: "Бэкенд және жүйелер",
     },
     header: {
       name: "Ернат Жахселиков",
@@ -339,6 +373,8 @@ const translations = {
       heading: "Байланысу",
       blurb: "Менімен байланысудың ең оңай жолы — GitHub. Сондай-ақ төмендегі форманың көмегімен қысқа хабарлама жібере аласыз.",
       githubLabel: "Менің GitHub",
+      copyHandle: "GitHub никін көшіру",
+      copied: "Көшірілді!",
       formTitle: "Хабарлама жіберу",
       fieldName: "Аты",
       fieldEmail: "Email",
@@ -356,7 +392,7 @@ const translations = {
     privacy: {
       label: "Құпиялық",
       heading: "Құпиялық және этика туралы мәлімдеме",
-      p1: "Бұл сайт жеке трекерлер мен үшінші тарап cookie-лерін қолданбайды. Сіздің браузеріңізде тек таңдалған интерфейс тілі сақталады — localStorage арқылы, келесі жолы сайт сол тілде ашылуы үшін.",
+      p1: "Бұл сайт жеке трекерлер мен үшінші тарап cookie-лерін қолданбайды. Браузеріңізде тек таңдалған интерфейс тілі мен түс тақырыбы сақталады — localStorage арқылы, келесі жолы сайт сіз қалдырған күйінде ашылуы үшін.",
       p2: "Осы сайттағы барлық жеке деректер қоғамдық қауіпсіздік үшін арнайы шектелген: телефон номерлері, үй мекенжайлары, жеке сілтемелер немесе кілттер жарияланбайды.",
     },
     footer: {

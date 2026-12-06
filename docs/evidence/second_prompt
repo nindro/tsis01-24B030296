@@ -1,0 +1,18 @@
+Let's do a focused UI/UX and accessibility refinement pass on the existing static site (index.html, style.css, translations.js, app.js) without breaking any existing data-testid or data-section attributes.
+Please implement the following improvements:
+
+    Dark / Light Theme Toggle:
+        Add a clean theme switcher button (sun/moon inline SVG icon with accessible aria-label) next to the language buttons in the top navbar.
+        Persist theme preference in localStorage and respect prefers-color-scheme on first load.
+        Ensure high WCAG AA contrast in both light mode (clean paper white #fafafa / #111827) and dark mode (deep slate #0d1117 / #e6edf3).
+    Interactive Coursework & Project Filtering + Scroll Spy:
+        Add subtle category filter pills in the projects or subjects section (e.g., "All", "DevOps & Infra", "Backend & Systems") fully translated into KZ, RU, and EN.
+        Add an active section indicator (scroll spy) in the desktop navigation links as the user scrolls down the page, plus a smooth reading progress bar at the very top of the viewport.
+    Tactile Micro-interactions & Typography Polish:
+        Refine card hover states (subtle border highlight and slight elevation) and smooth CSS reveal transitions.
+        Add a "Copy Email / Contact Handle" button with instant localized "Copied!" feedback badge in the Contact section.
+    Strict Guardrails:
+        Keep data-testid="lang-kk", data-testid="lang-ru", data-testid="lang-en", and all 8 data-section attributes completely intact.
+        Verify zero horizontal overflow at 375px width with the new theme button added to the navbar.
+        Keep it 100% static (no build tools or external icon libraries; use inline SVGs only).
+
