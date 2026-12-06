@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Personal portfolio of Yernat Zhaxelekov — Informational Systems student at KBTU, Almaty." />
+    <title>Yernat Zhaxelekov</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111827'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23e5e7eb' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  </head>
+  <body class="bg-neutral-50 text-neutral-900 antialiased">
+    <a href="#main" data-i18n-skip class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-neutral-900 focus:text-white focus:px-3 focus:py-2 focus:rounded"></a>
+
+    <header class="sticky top-0 z-40 border-b border-neutral-200/70 bg-neutral-50/85 backdrop-blur">
+      <nav aria-label="Main" class="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <a href="#intro" class="text-sm font-semibold tracking-tight text-neutral-900">Y.Z.</a>
+        <div class="hidden items-center gap-4 text-sm text-neutral-600 md:flex">
+          <a href="#intro" class="nav-link transition-colors hover:text-neutral-950" data-nav="intro"></a>
+          <a href="#education" class="nav-link transition-colors hover:text-neutral-950" data-nav="education"></a>
+          <a href="#subjects" class="nav-link transition-colors hover:text-neutral-950" data-nav="subjects"></a>
+          <a href="#projects" class="nav-link transition-colors hover:text-neutral-950" data-nav="projects"></a>
+          <a href="#contact" class="nav-link transition-colors hover:text-neutral-950" data-nav="contact"></a>
+        </div>
+        <div class="flex items-center gap-1" role="group" aria-label="Language / Тіл / Язык">
+          <button type="button" data-testid="lang-kk" data-lang="kk" class="lang-btn" aria-pressed="false">KZ</button>
+          <button type="button" data-testid="lang-ru" data-lang="ru" class="lang-btn" aria-pressed="false">RU</button>
+          <button type="button" data-testid="lang-en" data-lang="en" class="lang-btn" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" class="mx-auto max-w-3xl px-4 sm:px-6">
+
+      <section id="intro" data-section="intro" class="pt-14 pb-16 sm:pt-20">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400" data-t="intro.label"></p>
+        <h1 class="mt-3 text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl" data-t="intro.heading"></h1>
+        <p class="mt-6 leading-relaxed text-neutral-700" data-t="intro.p1"></p>
+        <p class="mt-4 leading-relaxed text-neutral-700" data-t="intro.p2"></p>
+      </section>
+
+      <section id="education" data-section="education" class="border-t border-neutral-200 py-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400" data-t="education.label"></p>
+        <h2 class="mt-3 text-2xl font-bold tracking-tight text-neutral-950" data-t="education.heading"></h2>
+        <ol class="mt-8 space-y-8 border-l border-neutral-200 pl-6">
+          <li class="relative">
+            <span class="absolute -left-[1.72rem] top-1.5 h-3 w-3 rounded-full border-2 border-neutral-400 bg-neutral-50"></span>
+            <p class="text-xs font-medium uppercase tracking-wider text-neutral-400" data-t="education.item1Period"></p>
+            <h3 class="mt-1 font-semibold text-neutral-950" data-t="education.item1Title"></h3>
+            <p class="text-sm text-neutral-500" data-t="education.item1Place"></p>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-700" data-t="education.item1Desc"></p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[1.72rem] top-1.5 h-3 w-3 rounded-full border-2 border-neutral-900 bg-neutral-50"></span>
+            <p class="text-xs font-medium uppercase tracking-wider text-neutral-900" data-t="education.item2Period"></p>
+            <h3 class="mt-1 font-semibold text-neutral-950" data-t="education.item2Title"></h3>
+            <p class="text-sm text-neutral-500" data-t="education.item2Place"></p>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-700" data-t="education.item2Desc"></p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="subjects" data-section="subjects" class="border-t border-neutral-200 py-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400" data-t="subjects.label"></p>
+        <h2 class="mt-3 text-2xl font-bold tracking-tight text-neutral-950" data-t="subjects.heading"></h2>
+        <div id="subjects-list" class="mt-8 grid gap-6 sm:grid-cols-2"></div>
+      </section>
+
+      <section id="activities" data-section="activities" class="border-t border-neutral-200 py-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400" data-t="activities.label"></p>
+        <h2 class="mt-3 text-2xl font-bold tracking-tight text-neutral-950" data-t="activities.heading"></h2>
+        <ul class="mt-8 space-y-6" id="activities-list"></ul>
+      </section>
+
+      <section id="projects" data-section="projects" class="border-t border-neutral-200 py-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400" data-t="projects.label"></p>
+        <h2 class="mt-3 text-2xl font-bold tracking-tight text-neutral-950" data-t="projects.heading"></h2>
+        <div id="projects-list" class="mt-8 space-y-6"></div>
+      </section>
+
+      <section id="plans" data-section="plans" class="border-t border-neutral-200 py-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400" data-t="plans.label"></p>
+        <h2 class="mt-3 text-2xl font-bold tracking-tight text-neutral-950" data-t="plans.heading"></h2>
+        <ol class="mt-8 space-y-6" id="plans-list"></ol>
+      </section>
+
+      <section id="contact" data-section="contact" class="border-t border-neutral-200 py-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400" data-t="contact.label"></p>
+        <h2 class="mt-3 text-2xl font-bold tracking-tight text-neutral-950" data-t="contact.heading"></h2>
+        <p class="mt-4 leading-relaxed text-neutral-700" data-t="contact.blurb"></p>
+        <a href="https://github.com/nindro" target="_blank" rel="noopener noreferrer"
+           class="mt-5 inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-900 transition-colors hover:border-neutral-900 hover:bg-neutral-900 hover:text-white">
+          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor" role="img">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" alt=""/>
+          </svg>
+          <span data-t="contact.githubLabel"></span>
+        </a>
+        <form id="contact-form" class="mt-10 max-w-lg rounded-xl border border-neutral-200 bg-white p-5 shadow-sm" novalidate>
+          <h3 class="font-semibold text-neutral-950" data-t="contact.formTitle"></h3>
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="cf-name" class="block text-sm font-medium text-neutral-700" data-t="contact.fieldName"></label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" required
+                     class="mt-1 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-neutral-900"
+                     data-t-placeholder="contact.fieldNamePlaceholder" />
+              <p class="cf-error mt-1 hidden text-xs text-red-600" data-error-for="name"></p>
+            </div>
+            <div>
+              <label for="cf-email" class="block text-sm font-medium text-neutral-700" data-t="contact.fieldEmail"></label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" required
+                     class="mt-1 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-neutral-900"
+                     data-t-placeholder="contact.fieldEmailPlaceholder" />
+              <p class="cf-error mt-1 hidden text-xs text-red-600" data-error-for="email"></p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <label for="cf-message" class="block text-sm font-medium text-neutral-700" data-t="contact.fieldMessage"></label>
+            <textarea id="cf-message" name="message" rows="4" required
+                      class="mt-1 w-full resize-y rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-neutral-900"
+                      data-t-placeholder="contact.fieldMessagePlaceholder"></textarea>
+            <p class="cf-error mt-1 hidden text-xs text-red-600" data-error-for="message"></p>
+          </div>
+          <div class="mt-4 flex items-center gap-3">
+            <button type="submit"
+                    class="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-700 disabled:opacity-50"
+                    data-t="contact.submit"></button>
+            <p id="cf-success" class="hidden text-sm text-green-700" role="status" data-t="contact.success"></p>
+          </div>
+        </form>
+      </section>
+
+      <section id="privacy" data-section="privacy" class="border-t border-neutral-200 py-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400" data-t="privacy.label"></p>
+        <h2 class="mt-3 text-2xl font-bold tracking-tight text-neutral-950" data-t="privacy.heading"></h2>
+        <p class="mt-4 text-sm leading-relaxed text-neutral-600" data-t="privacy.p1"></p>
+        <p class="mt-3 text-sm leading-relaxed text-neutral-600" data-t="privacy.p2"></p>
+      </section>
+
+    </main>
+
+    <footer class="border-t border-neutral-200 py-8">
+      <div class="mx-auto flex max-w-3xl flex-col gap-1 px-4 text-sm text-neutral-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p data-t="footer.built"></p>
+        <p>&copy; <span data-t="footer.year"></span> Yernat Zhaxelekov</p>
+      </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

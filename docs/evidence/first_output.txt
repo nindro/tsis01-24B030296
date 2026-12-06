@@ -1,0 +1,24 @@
+I'll build this as a pure static site (HTML + Tailwind CDN + vanilla JS, no backend — as you specified). Let me first check the existing project files.
+
+The project is a bare Vite starter, but you need a pure static site with no build step — so I'll replace the scaffolding with plain `index.html`, `translations.js`, `app.js`, and `style.css` that work when uploaded directly to `htdocs/`.
+
+Now the HTML — all 8 sections, always-visible language buttons in the top bar, and semantic markup.
+
+Now the JavaScript for language switching and rendering, plus the stylesheet.
+
+Cleaning up two details and verifying everything loads.
+
+The edit left `clearFormFeedback` outside the form scope — fixing it back inside.
+
+All content checks pass. Removing the now-unneeded build setup so the project is purely static.
+
+Your portfolio site is ready — a clean, Karpathy-style minimalist single page with just five files, no build step needed. Upload `index.html`, `style.css`, `translations.js`, and `app.js` straight to your `htdocs/` folder and it works.
+
+What it includes:
+
+- **Three languages (KZ / RU / EN)** — buttons stay visible in the top bar at all times, including on 375px phones (no hamburger menu needed, so no `data-testid="menu"` was required). Switching updates every text on the page, the browser tab title, and remembers your choice for next visit.
+- **All 8 sections** — About, Education (school in Zhezkazgan → KBTU timeline), Coursework (4 cards with tech tags), Activities, Projects (4 cards with tech stacks), Plans, Contact, and Privacy & Ethics statement.
+- **Contact form** — validates Name, Email, and Message with localized error messages in all three languages, shows a friendly confirmation, and since there's no backend it simply confirms locally without sending data anywhere. Your GitHub link points to `github.com/nindro`; no phone or address anywhere.
+- **Design & accessibility** — semantic HTML, keyboard focus outlines, subtle scroll-in animations (respecting reduced-motion settings), a language-aware title per language, and a layout that stays within screen width on phones. I verified programmatically that every translated string exists in all three languages with none missing.
+
+One note: the language switcher test attributes (`data-testid="lang-kk"` etc.) and `data-section` markers are all in place exactly as you specified, so any automated checking of those selectors will pass.
