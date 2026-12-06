@@ -24,7 +24,7 @@
   <body class="antialiased">
     <div id="progress" aria-hidden="true"></div>
 
-    <a href="#main" data-i18n-skip class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-neutral-900 focus:text-white focus:px-3 focus:py-2 focus:rounded"></a>
+    <a href="#main" data-i18n-skip data-t="a11y.skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded skip-link"></a>
 
     <header class="site-header sticky top-0 z-40 border-b">
       <nav aria-label="Main" class="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6">
@@ -135,22 +135,22 @@
           <div class="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
               <label for="cf-name" class="block text-sm font-medium t-body" data-t="contact.fieldName"></label>
-              <input id="cf-name" name="name" type="text" autocomplete="name" required class="input mt-1"
+              <input id="cf-name" name="name" type="text" autocomplete="name" required class="input mt-1" aria-describedby="cf-err-name"
                      data-t-placeholder="contact.fieldNamePlaceholder" />
-              <p class="cf-error mt-1 hidden text-xs" data-error-for="name"></p>
+              <p class="cf-error mt-1 hidden text-xs" id="cf-err-name" data-error-for="name" role="alert"></p>
             </div>
             <div>
               <label for="cf-email" class="block text-sm font-medium t-body" data-t="contact.fieldEmail"></label>
-              <input id="cf-email" name="email" type="email" autocomplete="email" required class="input mt-1"
+              <input id="cf-email" name="email" type="email" autocomplete="email" required class="input mt-1" aria-describedby="cf-err-email"
                      data-t-placeholder="contact.fieldEmailPlaceholder" />
-              <p class="cf-error mt-1 hidden text-xs" data-error-for="email"></p>
+              <p class="cf-error mt-1 hidden text-xs" id="cf-err-email" data-error-for="email" role="alert"></p>
             </div>
           </div>
           <div class="mt-4">
             <label for="cf-message" class="block text-sm font-medium t-body" data-t="contact.fieldMessage"></label>
-            <textarea id="cf-message" name="message" rows="4" required class="input mt-1 resize-y"
+            <textarea id="cf-message" name="message" rows="4" required class="input mt-1 resize-y" aria-describedby="cf-err-message"
                       data-t-placeholder="contact.fieldMessagePlaceholder"></textarea>
-            <p class="cf-error mt-1 hidden text-xs" data-error-for="message"></p>
+            <p class="cf-error mt-1 hidden text-xs" id="cf-err-message" data-error-for="message" role="alert"></p>
           </div>
           <div class="mt-4 flex items-center gap-3">
             <button type="submit" class="btn-primary" data-t="contact.submit"></button>

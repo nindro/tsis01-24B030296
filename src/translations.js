@@ -16,6 +16,9 @@ const translations = {
       plans: "Plans",
       contact: "Contact",
     },
+    a11y: {
+      skipToContent: "Skip to main content",
+    },
     theme: {
       toDark: "Switch to dark theme",
       toLight: "Switch to light theme",
@@ -148,6 +151,9 @@ const translations = {
       projects: "Проекты",
       plans: "Планы",
       contact: "Контакты",
+    },
+    a11y: {
+      skipToContent: "Перейти к основному содержанию",
     },
     theme: {
       toDark: "Переключить на тёмную тему",
@@ -282,12 +288,15 @@ const translations = {
       plans: "Жоспарлар",
       contact: "Байланыс",
     },
+    a11y: {
+      skipToContent: "Негізгі мазмұнға өту",
+    },
     theme: {
       toDark: "Қараңғы тақырыпқа ауысу",
       toLight: "Ашық тақырыпқа ауысу",
     },
     filters: {
-      label: "Жобаларді сүзгілеу",
+      label: "Жобаларды сүзгілеу",
       all: "Барлығы",
       devops: "DevOps және инфрақұрылым",
       backend: "Бэкенд және жүйелер",

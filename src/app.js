@@ -306,8 +306,13 @@
       .map(function (id) { return document.getElementById(id); })
       .filter(Boolean);
 
+    function headerOffset() {
+      var header = document.querySelector("header");
+      return header ? header.offsetHeight + 70 : 120;
+    }
+
     function update() {
-      var pos = window.scrollY + 120;
+      var pos = window.scrollY + headerOffset();
       var current = sections[0] ? sections[0].id : null;
       for (var s = 0; s < sections.length; s++) {
         if (sections[s].offsetTop <= pos) current = sections[s].id;

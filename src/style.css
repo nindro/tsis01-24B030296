@@ -254,6 +254,16 @@ html.dark .copy-badge { color: #0d1117; }
 .cf-error { color: var(--error); }
 .cf-success { color: var(--success); }
 
+/* Skip link: theme-aware focus box */
+.skip-link:focus {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Anchor targets clear the sticky header */
+main > section {
+  scroll-margin-top: 5rem;
+}
 /* Reading progress bar */
 #progress {
   position: fixed;
