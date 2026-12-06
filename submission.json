@@ -1,0 +1,23 @@
+{
+  "student_id": "24B030296",
+  "full_name": "Yernat Zhaxelekov",
+  "group": "Tue, 13 - 16",
+  "site_url": "https://nindro.free.nf",
+  "repo_url": "https://github.com/nindro/tsis01-24B030296",
+  "release_tag": "v1.0",
+  "vibe_platform": "Bolt (bolt.new)",
+  "vibe_project_url": "https://bolt.new/p/73479971",
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "has_auth": false,
+  "known_limitations": [
+    "Contact form validates and confirms on the client only; no message is delivered because the site has no backend.",
+    "Tailwind CSS is loaded from the Play CDN (cdn.tailwindcss.com), which prints a not-for-production console warning and requires JavaScript to style the page.",
+    "InfinityFree free hosting runs an anti-bot JavaScript check that sets a __test cookie and appends ?i=1; non-browser clients such as curl are refused.",
+    "Section navigation links are hidden below 768 px; on phones only the language and theme buttons stay in the header.",
+    "The site is a single page; all eight data-section blocks live in index.html."
+  ]
+}
