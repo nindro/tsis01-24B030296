@@ -140,7 +140,7 @@ const translations = {
 
   ru: {
     meta: {
-      title: "Ернат Жахселиков — студент по направлению Software Engineering",
+      title: "Ернат Жакселеков — студент по направлению Software Engineering",
       htmlLang: "ru",
     },
     nav: {
@@ -166,7 +166,7 @@ const translations = {
       backend: "Бэкенд и системы",
     },
     header: {
-      name: "Ернат Жахселиков",
+      name: "Ернат Жакселеков",
       tagline: "Software Engineering · DevOps · Бэкенд-системы",
     },
     intro: {
@@ -276,7 +276,7 @@ const translations = {
 
   kk: {
     meta: {
-      title: "Ернат Жахселиков — Software Engineering студенти",
+      title: "Ернат Жакселеков — Software Engineering студенти",
       htmlLang: "kk",
     },
     nav: {
@@ -302,7 +302,7 @@ const translations = {
       backend: "Бэкенд және жүйелер",
     },
     header: {
-      name: "Ернат Жахселиков",
+      name: "Ернат Жакселеков",
       tagline: "Software Engineering · DevOps · Бэкенд жүйелері",
     },
     intro: {
