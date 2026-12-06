@@ -1,0 +1,21 @@
+%% Low-fidelity desktop wireframe (≥ 768 px), centred column max-width 48rem
+flowchart TB
+    progress["▬▬▬▬▬ reading progress bar (top, 2 px) ▬▬▬▬▬"]
+    subgraph header["Sticky header"]
+        direction LR
+        logo["Y.Z."] --- navlinks["About · Education · Coursework · Projects · Contact<br/>(active link underlined)"] --- themebtn["☾ / ☀"] --- langs["[KZ] [RU] [EN]"]
+    end
+    subgraph main["main (single column)"]
+        direction TB
+        intro["ABOUT<br/>H1 Hello, I'm Yernat.<br/>two paragraphs"]
+        edu["EDUCATION<br/>vertical timeline: School No. 13 → KBTU"]
+        subj["COURSEWORK<br/>2 × 2 card grid with tech tags"]
+        act["ACTIVITIES<br/>bullet list, 4 items"]
+        proj["PROJECTS<br/>(All)(DevOps & Infra)(Backend & Systems)<br/>stacked project cards"]
+        plans["PLANS<br/>numbered list 1-2-3"]
+        contact["CONTACT<br/>[My GitHub] [Copy GitHub handle] Copied!<br/>form card: Name | Email / Message / [Send]"]
+        privacy["PRIVACY<br/>two short paragraphs"]
+        intro --> edu --> subj --> act --> proj --> plans --> contact --> privacy
+    end
+    footer["Footer: Built with … | © 2026 Yernat Zhaxelekov"]
+    progress --> header --> main --> footer

@@ -1,0 +1,20 @@
+%% Low-fidelity mobile wireframe (375 px): nav links hidden, language buttons always visible
+flowchart TB
+    subgraph header["Sticky header (375 px)"]
+        direction LR
+        logo["Y.Z."] --- themebtn["☾"] --- langs["[KZ][RU][EN]"]
+    end
+    subgraph main["main (padding 16 px, no horizontal scroll)"]
+        direction TB
+        intro["ABOUT<br/>H1 (text-3xl)<br/>paragraphs wrap"]
+        edu["EDUCATION<br/>timeline"]
+        subj["COURSEWORK<br/>cards in 1 column"]
+        act["ACTIVITIES"]
+        proj["PROJECTS<br/>filter pills wrap to 2 rows<br/>cards in 1 column"]
+        plans["PLANS"]
+        contact["CONTACT<br/>buttons wrap<br/>form fields stacked:<br/>Name / Email / Message / [Send]"]
+        privacy["PRIVACY"]
+        intro --> edu --> subj --> act --> proj --> plans --> contact --> privacy
+    end
+    footer["Footer (stacked lines)"]
+    header --> main --> footer

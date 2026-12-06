@@ -1,0 +1,22 @@
+%% Sitemap: one HTML page with eight anchored sections (data-section)
+flowchart TD
+    root["https://nindro.free.nf/<br/>index.html"]
+    header["Sticky header<br/>logo Y.Z. · nav links · theme · KZ RU EN"]
+    root --> header
+    root --> intro["#intro<br/>data-section=intro"]
+    root --> education["#education<br/>data-section=education"]
+    root --> subjects["#subjects<br/>data-section=subjects"]
+    root --> activities["#activities<br/>data-section=activities"]
+    root --> projects["#projects<br/>data-section=projects"]
+    root --> plans["#plans<br/>data-section=plans"]
+    root --> contact["#contact<br/>data-section=contact"]
+    root --> privacy["#privacy<br/>data-section=privacy"]
+    root --> footer["Footer"]
+    projects --> filters["Filter pills<br/>All · DevOps & Infra · Backend & Systems"]
+    contact --> github["github.com/nindro<br/>(external, HTTPS)"]
+    contact --> form["Contact form<br/>client-side only"]
+    header -. "nav link" .-> intro
+    header -. "nav link" .-> education
+    header -. "nav link" .-> subjects
+    header -. "nav link" .-> projects
+    header -. "nav link" .-> contact

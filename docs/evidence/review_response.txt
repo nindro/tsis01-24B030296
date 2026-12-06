@@ -1,0 +1,24 @@
+I'll review the four files in read-only mode and verify each suspected issue against the actual code before reporting.
+
+Review complete — all findings verified against the actual code (read-only, no edits made).
+
+## Code Review Findings
+
+**R-01 — Skip link is empty and uses hardcoded light-theme colors** · Severity: High (WCAG 2.4.1)
+`index.html:27` — the skip link `<a href="#main" data-i18n-skip class="sr-only focus:...">` has **no text content**, and nothing in `app.js` populates `data-i18n-skip`. On keyboard focus, sighted users see a blank dark box (`focus:bg-neutral-900` is also hardcoded, nearly invisible against the `#0d1117` dark background), and screen readers announce nothing. *Fix:* give it a translated label (add e.g. `a11y.skipToContent` to all three languages, applied via the existing `data-t` mechanism) and swap `bg-neutral-900/text-white` for theme variables (`background: var(--accent); color: var(--accent-contrast)`).
+
+**R-02 — Form validation errors are never announced to screen readers** · Severity: High (WCAG 3.3.1/3.3.3)
+`index.html:140,146,153` + `app.js` `showFieldError()` — error `<p class="cf-error">` elements are visually toggled but have no `role="alert"` and are not associated with their inputs via `aria-describedby`. The inputs only get `aria-invalid="true"`, so screen-reader users get no error text. *Fix:* add `id="cf-err-name"` etc. to the error paragraphs, wire `aria-describedby="cf-err-name"` on the matching inputs (add/remove alongside `aria-invalid`), and/or give error paragraphs `role="alert"` so changes are announced.
+
+**R-03 — Kazakh grammar error in filter group label** · Severity: Medium (translation correctness)
+`translations.js:290` — `"Жобаларді сүзгілеу"` uses a wrong accusative form; correct Kazakh is **"Жобаларды сүзгілеу"**. The label is spoken to assistive tech via `aria-label` on the filter group, so the error is user-visible twice. *Fix:* one-word correction in the kk dictionary.
+
+**R-04 — Sticky header covers section headings on anchor navigation** · Severity: Medium (usability/keyboard)
+`style.css` — the header is `sticky top-0` (~53px tall) but no `scroll-margin-top` is set on `main > section`, so clicking a nav link (a keyboard operation) scrolls the section title underneath the header. Related: the scroll-spy threshold in `app.js` (`window.scrollY + 120`) is a magic number that drifts out of sync with the real header height. *Fix:* add `main > section { scroll-margin-top: 5rem; }` and compute the spy offset from the header's actual height (or share one constant).
+
+**R-05 — Dead translation keys and hardcoded year** · Severity: Low (maintainability)
+`translations.js` — `contact.sending`, `header.name`, and `header.tagline` (3 keys × 3 languages) are referenced nowhere: `app.js` never reads them, the header renders a hardcoded `Y.Z.`, and the footer hardcodes `2026` in both HTML and the `footer.year` key instead of `new Date().getFullYear()`. Dead keys inflate the parity surface and invite drift. *Fix:* delete the three unused keys, and either use them (render `header.name` in the brand link) or drive the year from `Date` — pick one source of truth.
+
+No security issues found to report: all dynamic strings are inserted via `textContent` (no `innerHTML` sinks), there are no secrets, no insecure HTTP links (GitHub is HTTPS with `rel="noopener noreferrer"`), and the clipboard fallback uses a fixed constant value. All guardrail markers (`data-testid="lang-kk|ru|en"`, 8 `data-section` attributes) are intact, and layout uses no fixed widths that could overflow 375px.
+
+Say the word and I'll apply these five fixes.

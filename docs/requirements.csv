@@ -1,0 +1,40 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,"Visitor can switch the language between Kazakh, Russian and English with buttons data-testid=lang-kk / lang-ru / lang-en that are visible in the header on desktop and at 375 px",high,1
+FR-02,FR,,"Switching language updates every visible string, the page <title> and <html lang> (kk / ru / en)",high,1
+FR-03,FR,,"The chosen language is saved in localStorage and restored on the next visit; first visit falls back to the browser language, then English",medium,1
+FR-04,FR,,"The page contains eight content blocks marked data-section: intro, education, subjects, activities, projects, plans, contact, privacy",high,1
+FR-05,FR,,"The contact form validates name (min 2 chars), email (pattern) and message (min 10 chars) on the client and shows localized error and success messages without sending data",high,1
+FR-06,FR,,"The contact section offers a GitHub profile link and a copy-handle button with localized Copied! feedback; no phone number or home address is shown",medium,1
+FR-07,FR,,"Visitor can toggle a dark / light theme; the choice is saved in localStorage and the first visit follows prefers-color-scheme",medium,2
+FR-08,FR,,"Visitor can filter projects by category (All / DevOps & Infra / Backend & Systems) with localized filter pills",low,2
+FR-09,FR,,"Desktop navigation highlights the current section (scroll spy), a reading progress bar shows scroll position, and anchor jumps land below the sticky header",low,2
+FR-10,FR,,"A localized skip link lets keyboard users jump straight to the main content",medium,2
+NFR-01,NFR,,"Security: the site and every asset it loads are served over HTTPS; no http:// URLs, no secrets or credentials in the repository",high,1
+NFR-02,NFR,,"Responsiveness: no horizontal scrolling at 375 px width in any language; layout adapts from 375 px to desktop",high,1
+NFR-03,NFR,,"Accessibility: semantic landmarks (header, nav, main, footer), visible keyboard focus, aria-pressed on toggles, form errors linked with aria-describedby and announced with role=alert, alt text on every image",high,2
+NFR-04,NFR,,"Privacy: no analytics, trackers or site-set cookies; only language and theme are stored in localStorage; only curated public personal data is shown",high,1
+NFR-05,NFR,,"Performance: own assets (HTML, CSS, JS) stay under 100 KB in total and the page needs no build step or server code",medium,1
+NFR-06,NFR,,"Maintainability: all visible text lives in translations.js under identical keys for kk, ru and en; colours come from CSS variables",medium,1
+NFR-07,NFR,,"Usability: text contrast meets WCAG AA in both themes and animations are disabled when prefers-reduced-motion is set",medium,2
+NFR-08,NFR,,"Compatibility: the site works in current Chromium and Firefox on desktop and mobile and degrades gracefully when localStorage or IntersectionObserver is unavailable",medium,2
+US-01,US,FR-01,As a Russian-speaking visitor I want to read the whole site in Russian so that I understand it without translation,high,1
+AC-01,AC,US-01,"Given the home page in any language, When I press RU, Then all visible text and the title are Russian and <html lang> is ru",high,1
+US-02,US,FR-02,As a Kazakh-speaking visitor I want to read the site in Kazakh so that the page is in my native language,high,1
+AC-02,AC,US-02,"Given the home page, When I press KZ, Then all visible text, the title and the skip link are Kazakh and <html lang> is kk",high,1
+US-03,US,FR-03,As a returning visitor I want the site to remember my language so that I do not have to choose it again,medium,1
+AC-03,AC,US-03,"Given I selected RU earlier, When I reload or reopen the page, Then it opens in Russian and the RU button is shown as pressed",medium,1
+US-04,US,FR-04,As a recruiter on a phone I want to see the student's education and projects so that I can evaluate the profile quickly,high,1
+AC-04,AC,US-04,"Given a 375 px wide screen, When I open the site in any language, Then there is no horizontal scrolling and the three language buttons stay visible",high,1
+AC-05,AC,US-04,"Given the deployed site, When the page loads, Then all eight data-section blocks are present and filled with text",high,1
+US-05,US,FR-05,As a visitor I want to leave a short message so that I can contact the student without seeing private contact data,medium,1
+AC-06,AC,US-05,"Given the contact form, When I submit an invalid email or a message shorter than 10 characters, Then a localized error appears under the field and the field is marked aria-invalid",medium,1
+AC-07,AC,US-05,"Given valid name, email and message, When I press Send, Then a localized success message explains that no data is sent and the form is cleared",medium,1
+US-06,US,FR-07,As a visitor reading at night I want a dark theme so that the page is comfortable for my eyes,low,2
+AC-08,AC,US-06,"Given the light theme, When I press the theme button, Then the page switches to dark, the choice is stored and the button label changes to the opposite action",low,2
+US-07,US,FR-08,As a recruiter interested in DevOps I want to filter projects by category so that I see only relevant work,low,2
+AC-09,AC,US-07,"Given the projects section, When I choose DevOps & Infra, Then only DevOps projects are shown and choosing All shows all four again",low,2
+US-08,US,FR-10,As a keyboard or screen-reader user I want a skip link and announced form errors so that I can use the page without a mouse,medium,2
+AC-10,AC,US-08,"Given the page in any language, When I press Tab first, Then a skip link in the current language appears and moves focus to main",medium,2
+AC-11,AC,US-08,"Given the contact form, When a validation error appears, Then the error element has role=alert and is referenced by the input's aria-describedby",medium,2
+US-09,US,FR-09,As a visitor using the top navigation I want each link to land on the section heading so that I do not lose my place,low,2
+AC-12,AC,US-09,"Given the sticky header, When I click a navigation link, Then the target section heading is fully visible below the header",low,2

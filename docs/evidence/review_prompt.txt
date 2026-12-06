@@ -1,0 +1,7 @@
+Perform a strict agentic code review of index.html, style.css, translations.js, and app.js against:
+- WCAG accessibility & keyboard navigation
+- Security (XSS, input validation, no exposed secrets or insecure HTTP links)
+- Mobile responsiveness at 375px width
+- Automated test markers (data-testid="lang-kk", "lang-ru", "lang-en" and all 8 data-section attributes)
+- Maintainability and translation completeness (KK, RU, EN)
+Do NOT edit any files yet. List exactly 5 concrete findings (R-01 to R-05) with severity, file/line context, and proposed fixes.

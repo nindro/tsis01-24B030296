@@ -1,0 +1,33 @@
+%% Component diagram: browser-side modules and external services
+flowchart LR
+    subgraph host["InfinityFree htdocs/ (HTTPS, Let's Encrypt *.free.nf)"]
+        html["index.html<br/>semantic markup, data-t keys,<br/>data-section, data-testid"]
+        css["style.css<br/>CSS variables (light / dark),<br/>components, reduced motion"]
+        tr["translations.js<br/>const translations = { en, ru, kk }"]
+        app["app.js (IIFE)"]
+    end
+
+    subgraph appmods["app.js modules"]
+        i18n["i18n<br/>setLang · applyStaticText ·<br/>renderLangButtons"]
+        render["Renderers<br/>subjects · activities ·<br/>projects · plans · filters"]
+        theme["Theme<br/>toggleTheme · applyThemeAria"]
+        form["Contact form<br/>validateField · showFieldError"]
+        nav["Scroll spy · progress bar ·<br/>reveal on scroll"]
+        copy["Copy handle<br/>Clipboard API + fallback"]
+    end
+
+    cdn["Tailwind Play CDN<br/>https://cdn.tailwindcss.com"]
+    ls[("localStorage<br/>portfolio-lang<br/>portfolio-theme")]
+    gh["github.com/nindro"]
+
+    html --> css
+    html --> cdn
+    html --> tr
+    html --> app
+    app --> appmods
+    i18n -->|reads| tr
+    render -->|reads| tr
+    form -->|messages| tr
+    i18n -->|"save / load"| ls
+    theme -->|"save / load"| ls
+    html -->|link| gh

@@ -1,0 +1,71 @@
+Live-site checks on https://nindro.free.nf — 2026-12-06
+Run by: Claude Code (claude-opus-5-5) in the Claude desktop app's built-in Chromium browser pane,
+using JavaScript executed in the page (read-only DOM queries + simulated clicks/submit).
+Deployed commit at time of check: 6e9e729 (src/ identical to the four files in docs/evidence/infinityfree_htdocs.png).
+
+--- Transport / certificate (openssl s_client, from the command line) ---
+issuer=C=US, O=Let's Encrypt, CN=YE2
+subject=CN=free.nf
+notBefore=Nov 22 03:15:28 2026 GMT
+notAfter=Feb 20 03:15:27 2027 GMT
+SubjectAltName: DNS:*.free.nf, DNS:free.nf
+curl https://nindro.free.nf/  -> connection closed by server (InfinityFree drops non-browser clients)
+curl http://nindro.free.nf/   -> empty reply
+
+--- Page structure (desktop viewport) ---
+location.protocol      : https:
+final URL              : https://nindro.free.nf/?i=1   (?i=1 added by InfinityFree's anti-bot redirect)
+document.characterSet  : UTF-8
+meta viewport          : present
+data-section blocks    : intro, education, subjects, activities, projects, plans, contact, privacy
+data-testid buttons    : lang-kk, lang-ru, lang-en
+<img> without alt      : 0
+http:// src/href       : none
+resources loaded       : https://cdn.tailwindcss.com/, https://nindro.free.nf/style.css,
+                         https://nindro.free.nf/translations.js, https://nindro.free.nf/app.js
+landmarks              : header, nav, main, footer all present
+console                : 1 warning — "cdn.tailwindcss.com should not be used in production"
+
+--- Language switching ---
+click lang-kk -> <html lang="kk">, title "Ернат Жакселеков — Software Engineering студенти"
+click lang-ru -> <html lang="ru">, title "Ернат Жакселеков — студент по направлению Software Engineering"
+click lang-en -> <html lang="en">, title "Yernat Zhaxelekov — Software Engineering Student"
+RU heading   : "Привет, я Ернат."
+RU nav       : Обо мне / Образование / Курсы / Проекты / Контакты
+KK heading   : "Сәлеметсіз бе, мен Ернат."
+KK skip link : "Негізгі мазмұнға өту"
+KK filter aria-label : "Жобаларды сүзгілеу"
+localStorage portfolio-lang after RU click : "ru"
+after page reload: <html lang="ru">, RU button aria-pressed="true", RU title kept
+
+--- Mobile (viewport emulated at 375x812) ---
+KK: innerWidth 375, documentElement.scrollWidth 375
+EN: scrollWidth 375
+lang-kk / lang-ru / lang-en buttons visible inside viewport: true / true / true
+
+--- Contact form (RU) ---
+submit with name "Ер", email "bad-email", message "short":
+  name error    : hidden (valid, >= 2 chars)
+  email error   : "Пожалуйста, введите корректный email."  role=alert
+  message error : "Пожалуйста, напишите короткое сообщение (минимум 10 символов)."  role=alert
+  email aria-invalid="true", aria-describedby="cf-err-email"
+submit with valid email + 30-char message:
+  success visible: true — "Спасибо! Ваше сообщение учтено. Эта форма никуда не отправляет данные — бэкенда нет."
+  form reset     : true
+  network request: none (no backend)
+
+--- Theme toggle ---
+dark -> click -> light; localStorage portfolio-theme = "light"; aria-label "Переключить на тёмную тему"
+
+--- Project filters (RU) ---
+pills: "Все" / "DevOps и инфраструктура" / "Бэкенд и системы"
+DevOps -> 2 cards (both data-category=devops); Backend -> 2 cards; All -> 4 cards
+
+--- Anchor offset (R-04 fix) ---
+#projects scroll-margin-top: 80px; sticky header height: 57px
+after clicking nav "Projects": section top at 80px (below header, heading not covered)
+scroll-spy highlight: not confirmed in this run (pane was in background; scroll events are throttled there) —
+  see docs/evidence/v2_updated_ui.png for the indicator observed manually.
+
+--- Cookies ---
+document.cookie: "__test=<hash>" — set by InfinityFree's anti-bot JavaScript challenge, not by site code.
