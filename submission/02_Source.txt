@@ -1,0 +1,13 @@
+Repository: https://github.com/nindro/tsis01-24B030296
+Vibe platform project: https://bolt.new/p/73479971
+Vibe platform: Bolt (bolt.new)
+Release tag: v1.0
+Live site: https://nindro.free.nf
+
+Contents of the repository:
+- src/                website source, as uploaded to InfinityFree htdocs/
+- README.md           scope, how to run, repository map
+- AGENTS.md           agent instructions: scope, commands, conventions, acceptance criteria
+- LICENSES.md         sources and licenses of reused icons, CDN and services
+- docs/diagrams/      Mermaid sources: sitemap, use case, component, desktop and mobile wireframes
+- docs/, ai/          requirements, design, testing, review, deployment, reflection, AI exchanges

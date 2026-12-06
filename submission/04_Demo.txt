@@ -1,0 +1,9 @@
+URL: https://nindro.free.nf
+Commit: v1.0
+Test credentials: not required (the site has no login)
+Known limitations:
+- Contact form validates and confirms in the browser only; no message is delivered (no backend).
+- Tailwind CSS is loaded from the Play CDN (console warning "should not be used in production"); the page needs JavaScript.
+- InfinityFree anti-bot check sets a __test cookie, redirects to /?i=1 and refuses non-browser clients such as curl.
+- Section navigation links are hidden below 768 px; language and theme buttons stay visible.
+- Automated tests in Chromium; one manual test on iPhone 15 (iOS Safari); Firefox not checked.
